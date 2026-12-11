@@ -82,7 +82,11 @@ export const removeStudentFromCourse = async (req, res, next) => {
     throw new HTTPError(409, "Student is already enrolled in this course");
   }
 
-  res.sendStatus(204);
+  res.sendStatus(201).json({
+    message: "Student added to course",
+    courseId: Number(courseId),
+    studentId: Number(studentId),
+  });
 };
 
 export const updateCourseTeacher = async (req, res, next) => {
