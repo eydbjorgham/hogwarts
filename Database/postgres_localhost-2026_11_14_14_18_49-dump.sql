@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict PUt4ChD9y2EAcPhmghgPf1rNbcmtQ1jXaZ1tXoTCmIH8LyqGRPoeHrWDEa6AsTa
+\restrict 7EGI1IMlIxit7xjaoq1ZedGmQjHHxE9me4yQnp1dguzqtdtHaXyQxtd6v8RNNS8
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -164,9 +164,8 @@ ALTER TABLE public.students ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
 
 CREATE TABLE public.teachers (
     name character varying(250) NOT NULL,
-    house character varying(100) NOT NULL,
     id integer NOT NULL,
-    house_id integer NOT NULL
+    house_id integer
 );
 
 
@@ -211,6 +210,7 @@ INSERT INTO public.courses OVERRIDING SYSTEM VALUE VALUES (3, 'Potions', 'Severu
 --
 
 INSERT INTO public.courses_students OVERRIDING SYSTEM VALUE VALUES (4, 1, 2);
+INSERT INTO public.courses_students OVERRIDING SYSTEM VALUE VALUES (7, 1, 3);
 
 
 --
@@ -248,13 +248,23 @@ INSERT INTO public.students OVERRIDING SYSTEM VALUE VALUES (14, 'Cedric Diggory'
 -- Data for Name: teachers; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Albus Dumbledore', 'Gryffindor', 1, 1);
-INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Severus Snape', 'Slytherin', 3, 2);
-INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Albus Dumbledore', 'Gryffindor', 4, 1);
-INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Minerva McGonagall', 'Gryffindor', 2, 1);
-INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Pomona Sprout', 'Hufflepuff', 5, 4);
-INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Filius Flitwick', 'Ravenclaw', 6, 3);
-INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Rubeus Hagrid', 'Gryffindor', 7, 1);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Albus Dumbledore', 1, 1);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Severus Snape', 3, 2);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Albus Dumbledore', 4, 1);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Minerva McGonagall', 2, 1);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Pomona Sprout', 5, 4);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Filius Flitwick', 6, 3);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Rubeus Hagrid', 7, 1);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Aurora Sinistra', 10, NULL);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Rolanda Hooch', 11, NULL);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Septima Vector', 18, NULL);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Alastor Moody', 19, NULL);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Charity Burbage', 12, 1);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Horace Slughorn', 14, 2);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Sybill Trelawney', 15, 4);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Gilderoy Lockhart', 16, 4);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Silvanus Kettleburn', 17, 3);
+INSERT INTO public.teachers OVERRIDING SYSTEM VALUE VALUES ('Dolores Umbridge', 13, 2);
 
 
 --
@@ -268,7 +278,7 @@ SELECT pg_catalog.setval('public.courses_id_seq', 1, false);
 -- Name: courses_students_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.courses_students_id_seq', 6, true);
+SELECT pg_catalog.setval('public.courses_students_id_seq', 7, true);
 
 
 --
@@ -289,7 +299,7 @@ SELECT pg_catalog.setval('public.students_id_seq', 16, true);
 -- Name: teachers_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.teachers_id_seq', 7, true);
+SELECT pg_catalog.setval('public.teachers_id_seq', 19, true);
 
 
 --
@@ -375,5 +385,5 @@ REVOKE USAGE ON SCHEMA public FROM PUBLIC;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict PUt4ChD9y2EAcPhmghgPf1rNbcmtQ1jXaZ1tXoTCmIH8LyqGRPoeHrWDEa6AsTa
+\unrestrict 7EGI1IMlIxit7xjaoq1ZedGmQjHHxE9me4yQnp1dguzqtdtHaXyQxtd6v8RNNS8
 

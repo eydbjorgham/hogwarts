@@ -1,7 +1,8 @@
 import * as teacherRepository from "../repositories/teachers.repository.js";
 import HTTPError from "../errorhandling/HTTPError.js"
+import TeacherDto from "../dtos/teacher.dto.js"
 
-export const getAllTeachers = async (req, res, next) => {
+export const getAllTeachers = async (req, res) => {
 
     const allTeachers = await teacherRepository.getAllTeachers();
     if (allTeachers.length === 0) {
@@ -22,41 +23,26 @@ export const getSingleTeacher = async (req, res) => {
     throw new HTTPError(404, "Teacher not found");
 }
 
-export const updateTeacher = async (req, res, next) => {
+export const updateTeacher = async (req, res) => {
     const { id } = req.params;
-    const { name, house_id } = req.body;
 
-    if (!isValidHouseId(house_id)) {
-      throw new HTTPError(422, "Invalid house_id format");
-    }
+    const teacher = TeacherDto.parse(req.body);
 
-    const rowCount = await teacherRepository.updateTeacher(id, name, house_id);
+    const updatedTeacher = await teacherRepository.updateTeacher(id, teacher);
 
-    if (rowCount === 0) {
+    if (!updatedTeacher) {
       throw new HTTPError(404, "Teacher not found");
     }
 
-    res.status(200).json({ 
-        message: "Teacher updated" 
-    });
+    res.status(200).json(updatedTeacher);
 };
 
 export const createTeacher = async (req, res) => {
-    const { name, house } = req.body;
+    const teacher = TeacherDto.parse(req.body);
 
-    if (!name || !house) {
-      throw new HTTPError(400, "Missing required fields: name and house");
-    }
+    const createdTeacher = await teacherRepository.TeacherDto(teacher);
 
-    const existingTeacher = await teacherRepository.getTeacherById(email);
-    if (existingTeacher) {
-      throw new HTTPError(409, "Email already exists");
-    }
-
-    await teacherRepository.createTeacher(name, house);
-    res.status(201).json({
-      message: "Teacher created",
-    });
+    res.status(201).json(createdTeacher);
 };
 
 export const deleteTeacher = async (req, res) => {

@@ -5,11 +5,15 @@ info:
 
 http:
   method: PUT
-  url: http://localhost:3000/teachers/:id
-  params:
-    - name: id
-      value: ""
-      type: path
+  url: http://localhost:3000/teachers/13
+  body:
+    type: json
+    data: |-
+      {
+        "id": 13,
+        "name": "Dolores Umbridge",
+        "house": 2
+      }
   auth: inherit
 
 settings:

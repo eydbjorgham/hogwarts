@@ -1,6 +1,6 @@
 import express from "express";
 
-import { getAllTeachers, getSingleTeacher, createTeacher, updateTeacher, deleteTeacher } from "../controllers/teacher.controller.js";
+import { getAllTeachers, getSingleTeacher, createTeacher, updateTeacher, deleteTeacher } from "../controllers/teachers.controller.js";
 
 const router = express.Router();
 
