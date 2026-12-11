@@ -15,13 +15,25 @@ export async function getCourseById(id) {
   }
 }
 
-export async function createCourse(name, teacher) {
-  await pool.query("INSERT INTO courses (name, teacher) VALUES ($1, $2)", [name, teacher]);
+export async function createCourse(course) {
+  const result = await pool.query(
+    `INSERT INTO courses (name, teacher_id, type, level, school_year)
+     VALUES ($1, $2, $3, $4, $5)
+     RETURNING *`,
+  [course.name, course.teacher, course.type, course.level, course.schoolYear]
+);
+  return result.rows[0];
 }
 
-export async function updateCourse(id, name, teacher) {
-  const result = await pool.query("UPDATE courses SET name = $1, teacher = $2 WHERE id = $3", [name, teacher, id]);
-  return result.rowCount;
+export async function updateCourse(id, course) {
+  const result = await pool.query(
+    `UPDATE courses
+     SET name = $1, teacher_id = $2, type = $3, level = $4, school_year = $5
+     WHERE id = $6 
+     RETURNING *`,
+    [course.name, course.teacher, course.type, course.level, course.schoolYear, id],
+  );
+  return result.rows[0] ?? null;
 }
 
 export async function deleteCourse(id) {
@@ -45,7 +57,7 @@ export async function addStudentToCourse(courseId, studentId) {
 }
 
 export async function removeStudentFromCourse(courseId, studentId) {
-  const result = await pool.query("DELETE FROM courses_students WHERE course_id = $1 AND student_id = $2", [courseId, studentId]);
+  const result = await pool.query("DELETE FROM courses_students WHERE course_id = $1 AND student_id = $2 RETURNING *", [courseId, studentId]);
 
   return result.rowCount;
 }

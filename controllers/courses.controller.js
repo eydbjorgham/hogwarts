@@ -1,9 +1,9 @@
 import * as courseRepository from "../repositories/courses.repository.js";
 import HTTPError from "../errorhandling/HTTPError.js";
+import CourseDto from "../dtos/course.dto.js";
 
-let requestCount = 0;
 
-export const getAllCourses = async (req, res, next) => {
+export const getAllCourses = async (req, res) => {
   const allCourses = await courseRepository.getAllCourses();
 
   res.json(allCourses);
@@ -14,54 +14,38 @@ export const getAllCourses = async (req, res, next) => {
   res.status(200).json(allCourses);
 };
 
-export async function getSingleCourse(req, res, next) {
+export async function getSingleCourse(req, res) {
   const id = req.params.id;
   const course = await courseRepository.getCourseById(id);
 
   if (!course) {
     throw new HTTPError(404, "Course not found");
   }
-  res.sendStatus(404);
+  res.status(200).json(course);
 }
 
-export const createCourse = async (req, res, next) => {
-  const { name, teacher } = req.body;
-  requestCount++;
+export const createCourse = async (req, res) => {
+  const course = CourseDto.parse(req.body)
 
-  if (requestCount > 100) {
-    throw new HTTPError(429, "Too many requests - try again later");
-  }
+  const createdCourse = await courseRepository.createCourse(course);
 
-  if (!name || !teacher) {
-    throw new HTTPError(400, "Missing required fields: name and teacher");
-  }
-
-  const exists = await courseRepository.getCoursebyName(name); 
-  if (exists) {
-    throw new HTTPError(409, "Course with this name already exists");
-  }
-
-  await courseRepository.createCourse(name, teacher);
-  res.status(201).json({
-    message: "Course created",
-  });
+  res.status(201).json(createdCourse);
 };
 
 export const updateCourse = async (req, res, next) => {
   const { id } = req.params;
-  const { name, teacher } = req.body;
-  const rowCount = await courseRepository.updateCourse(id, name, teacher);
+  const course = CourseDto.parse(req.body);
 
-  if (rowCount === 0) {
+  const updatedCourse = await courseRepository.updateCourse(id, course);
+
+  if (!updatedCourse) {
     throw new HTTPError(404, "Course not found");
   }
 
-  res.status(200).json({
-    message: "Course updated",
-  });
+  res.status(200).json(updatedCourse);
 };
 
-export const deleteCourse = async (req, res, next) => {
+export const deleteCourse = async (req, res) => {
   const { id } = req.params;
   const rowCount = await courseRepository.deleteCourse(id);
 
@@ -87,13 +71,15 @@ export const removeStudentFromCourse = async (req, res, next) => {
   const { courseId, studentId } = req.params;
   const rowCount = await courseRepository.removeStudentFromCourse(courseId, studentId);
 
+  // má gera eina 'góða' afturmelding til um tað eydnast at remova ein student!!
+
   if (rowCount === 0) {
     throw new HTTPError(404, "Student not found in course");
   }
 
   const alreadyEnrolled = await courseRepository.isStudentEnrolled(courseId, studentId);
   if (alreadyEnrolled) {
-    throw new HTTPError(422, "Student is already enrolled in this course");
+    throw new HTTPError(409, "Student is already enrolled in this course");
   }
 
   res.sendStatus(204);
